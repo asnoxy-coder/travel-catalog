@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Travel Catalog</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+   <div class="container mt-3">
+      <div class="header-title d-flex justify-content-between">
+         <h2>Travel</h2>
+
+         <div class="ul-buttons">
+            <ul>
+               <li>
+                  <button id="bookingBtn" type="button">My bookings</button>
+                  <div id="bookingList" class="dropdown"></div>
+               </li>
+               <li>
+                  <button id="myFavorite" type="button">My favorites</button>
+                  <div id="favoriteList" class="dropdown"></div>
+               </li>
+            </ul>
+         </div>
+
+      </div>
+
+
+      <header id="filters" class="filters">
+         <input type="search" id="searchInput" placeholder="City or country">
+         <select id="typeFilter">
+            <option value="all">All types</option>
+            <option value="city">Cities</option>
+            <option value="sea">Sea</option>
+            <option value="mountain">Mountains</option>
+            <option value="excursion">Excursions</option>
+         </select>
+
+         <select id="priceFilter">
+            <option value="all">Any price</option>
+            <option value="low">Up to $3000</option>
+            <option value="mid">$3000-5000</option>
+            <option value="high">Over $5000</option>
+         </select>
+
+         <select id="durationFilter">
+            <option value="all">Any duration</option>
+            <option value="short">Up to 5 days</option>
+            <option value="mid">5-8 days</option>
+            <option value="long">Over 8 days</option>
+         </select>
+
+         <select id="sortSelect">
+            <option value="none">No sorting</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating">Rating: highest first</option>
+            <option value="days">Duration: shortest first</option>
+         </select>
+
+
+         <label class="check">
+            <input type="checkbox" id="ratingFilter"> Rating 4.5+
+         </label>
+         <label class="check">
+            <input type="checkbox" id="availableFilter"> Only with available seats
+         </label>
+         <label class="check">
+            <input type="checkbox" id="favoritesFilter"> Favorites only
+         </label>
+
+         <button type="button" id="resetBtn">Reset</button>
+
+
+      </header>
+      <section>
+         <div id="stats" class="stats">
+            <p>Total trips: <b id="statTotal">0</b></p>
+            <p>Available: <b id="statAvailable">0</b></p>
+            <p>Average price: <b id="statAvgPrice">0</b></p>
+            <p>Most expensive: <b id="statMostExpensive">—</b></p>
+            <p>Bookings: <b id="statBookings">0</b></p>
+            <p>Bookings total: <b id="statBookingsTotal">0</b></p>
+            <p>Seats booked: <b id="statSeats">0</b></p>
+         </div>
+
+         <p id="resultsCount"></p>
+         <div id="travelCards" class="row  g-2 mb-5"></div>
+
+
+         <div class="pagination-buttons d-flex">
+            <button id="prewBtn">Previous</button>
+            <div id="pagination"></div>
+            <button id="nextBtn">Next</button>
+         </div>
+
+
+   </div>
+
+   </section>
+
+   </div>
+
+   <div id="notice" class="notice"></div>
+   <div class="overlay"></div>
+   <div id="modal">
+      <button id="closeModal">X</button>
+      <div id="textModal"></div>
+
+      <form id="travelForm">
+         <h3 class="text-center">         Fill in the form</h3>
+                  <input type="text" id="nameInput" placeholder="Your name">
+         <span id="nameError" class="mb-3"></span>
+         <input type="email" id="emailInput" placeholder="Your email">
+         <span id="emailError" class="mb-3"></span>
+         <input type="tel" id="phoneInput" placeholder="Phone number">
+         <span id="phoneError" class="mb-3"></span>
+         <input type="number" id="touristInput" placeholder="Number of tourists">
+         <span id="touristError"></span>
+
+         <p>Total: <b id="bookingTotal">0</b></p>
+         <div id="bookingTitle"></div>
+         <button type="submit">Book now</button>
+      </form>
+   </div>
+
+
+
+   <script src="data.js"></script>
+   <script src="model.js"></script>
+   <script src="view.js"></script>
+   <script src="controller.js"></script>
+   <script src="main.js"></script>
+</body>
+
+</html>
