@@ -2,6 +2,8 @@
 
 A responsive travel catalog built with vanilla JavaScript, HTML, and CSS. The project demonstrates a simple MVC-style separation between trip data, application logic, DOM rendering, and event handling.
 
+![Travel Catalog with search, filters and trip cards](docs/preview.jpg)
+
 ## Features
 
 - Search trips by destination or country.
